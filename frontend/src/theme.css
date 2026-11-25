@@ -1,0 +1,275 @@
+/* Variáveis de cor do tema. Importe uma vez no main.js: import './theme.css' */
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #fafafc;
+  --input-bg: #fafbfd;
+  --text: #0b1440;
+  --muted: #6b7280;
+  --border: #e5e7ef;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1220;
+  --surface: #1a2038;
+  --surface-2: #222a47;
+  --input-bg: #141a30;
+  --text: #e6e9f5;
+  --muted: #9aa3c7;
+  --border: #2a3153;
+  --primary: #2f4bb0;
+  --primary-hover: #3b5bd0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+
+/* =====================================================================
+   MODO ESCURO — AJUSTES DAS TELAS
+   Os seletores usam :root[data-theme='dark'] para ganhar dos estilos
+   "scoped" de cada tela. Para mudar uma cor do modo escuro, edite aqui.
+===================================================================== */
+
+/* ---------- Fundos de página ---------- */
+:root[data-theme='dark'] :is(.app-shell, .times-page, .layout, .agendas-layout) {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Agenda: ela define suas próprias variáveis de cor */
+:root[data-theme='dark'] .agendas-layout {
+  --areia: var(--bg);
+  --linha: var(--border);
+  --texto: var(--text);
+  --texto-suave: var(--muted);
+  --perigo: #ff8a80;
+}
+
+/* ---------- Cards e superfícies ---------- */
+:root[data-theme='dark'] :is(
+  .card, .msg, .filtro-wrap, .checklist-wrap, .tabela-wrap,
+  .cadastro-card, .login-card, .calendario, .modal
+) {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+/* ---------- Textos ---------- */
+:root[data-theme='dark'] body :is(h1, h2, h3) {
+  color: var(--text);
+}
+
+:root[data-theme='dark'] :is(
+  .nome, .nome-cell, .sucesso-titulo, .field label, .campo label,
+  .login-card label, .cadastro-card label, .item label
+) {
+  color: var(--text);
+}
+
+:root[data-theme='dark'] :is(
+  .subtitle, .subtitulo, .page-header p, .msg, .empty-state, .empty-state p,
+  .periodo-cell, .equipes-cell, .contato, .ajuda, .sucesso-texto,
+  .login-area, .cadastro-area, .progresso span, .filtro-wrap label
+) {
+  color: var(--muted);
+}
+
+/* ---------- Links ---------- */
+:root[data-theme='dark'] :is(.msg a, .btn-login, .btn-cadastro) {
+  color: #8fa6ff;
+}
+
+:root[data-theme='dark'] :is(.btn-login, .btn-cadastro):hover {
+  color: #f0b429;
+  background: transparent;
+}
+
+/* ---------- Erros ---------- */
+:root[data-theme='dark'] :is(.erro, .msg.erro, .msg-erro) {
+  color: #ff8a80;
+}
+
+:root[data-theme='dark'] :is(.erro-msg, .erro-modal, .alerta-erro) {
+  background: rgba(179, 38, 30, 0.18);
+  color: #ff8a80;
+}
+
+/* ---------- Divisórias ---------- */
+:root[data-theme='dark'] :is(.login-area, .cadastro-area) {
+  border-top-color: var(--border);
+}
+
+:root[data-theme='dark'] .item {
+  border-top-color: var(--border);
+}
+
+/* ---------- Campos de formulário ---------- */
+:root[data-theme='dark'] body :is(input:not([type='checkbox']), select, textarea) {
+  background: var(--input-bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+:root[data-theme='dark'] body :is(input:not([type='checkbox']), select, textarea):focus {
+  border-color: #6b8cff;
+}
+
+:root[data-theme='dark'] body ::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* ---------- Tabelas ---------- */
+:root[data-theme='dark'] body :is(td, th) {
+  border-color: var(--border);
+}
+
+:root[data-theme='dark'] body td {
+  color: var(--text);
+}
+
+:root[data-theme='dark'] body th {
+  color: var(--muted);
+}
+
+:root[data-theme='dark'] body :is(thead, thead th) {
+  background: var(--surface-2);
+}
+
+/* ---------- Botões principais ---------- */
+:root[data-theme='dark'] :is(
+  .btn-primary, .btn-novo, .btn-principal,
+  .page .btn-secundario, .acoes .btn-primario
+) {
+  background: var(--primary);
+  color: #fff;
+}
+
+:root[data-theme='dark'] :is(
+  .btn-primary, .btn-novo, .btn-principal,
+  .page .btn-secundario, .acoes .btn-primario
+):hover:not(:disabled) {
+  background: var(--primary-hover);
+  color: #fff;
+}
+
+/* ---------- Botões secundários ---------- */
+:root[data-theme='dark'] .btn-secondary {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+:root[data-theme='dark'] :is(.btn-icone, .agendas-layout .btn-secundario) {
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .btn-voltar {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .btn-voltar:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--muted);
+}
+
+:root[data-theme='dark'] .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Botão excluir (das tabelas) ---------- */
+:root[data-theme='dark'] :is(.acoes .btn-excluir, .actions-cell .btn-excluir) {
+  background: rgba(217, 48, 37, 0.18);
+  color: #ff8a80;
+}
+
+:root[data-theme='dark'] :is(.acoes .btn-excluir, .actions-cell .btn-excluir):hover {
+  background: rgba(217, 48, 37, 0.3);
+}
+
+/* ---------- Badges ---------- */
+:root[data-theme='dark'] .badge {
+  background: rgba(79, 110, 230, 0.18);
+  color: #8fa6ff;
+}
+
+:root[data-theme='dark'] :is(.badge-azul, .badge-blue) {
+  background: rgba(79, 110, 230, 0.18);
+  color: #8fa6ff;
+}
+
+:root[data-theme='dark'] :is(.badge-amarelo, .badge-gold) {
+  background: rgba(240, 180, 41, 0.16);
+  color: #f0b429;
+}
+
+:root[data-theme='dark'] :is(.badge-neutro, .badge-gray) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+
+:root[data-theme='dark'] .badge-purple {
+  background: rgba(124, 108, 255, 0.2);
+  color: #aaa1ff;
+}
+
+:root[data-theme='dark'] .badge-green {
+  background: rgba(31, 157, 85, 0.18);
+  color: #4cd68a;
+}
+
+:root[data-theme='dark'] .badge-dark {
+  background: #2a3153;
+  color: #fff;
+}
+
+/* ---------- Agenda (calendário e modal) ---------- */
+:root[data-theme='dark'] .celula.vazia {
+  background: var(--bg);
+}
+
+:root[data-theme='dark'] .celula:not(.vazia):hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme='dark'] .jogo {
+  background: rgba(29, 78, 137, 0.35);
+}
+
+:root[data-theme='dark'] .jogo.campeonato {
+  background: rgba(240, 180, 41, 0.16);
+}
+
+:root[data-theme='dark'] .alternar button:not(.ativo) {
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+/* ---------- Checklist ---------- */
+:root[data-theme='dark'] .barra-fundo {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='dark'] .barra-preenchida {
+  background: #f0b429;
+}
+
+:root[data-theme='dark'] .item input[type='checkbox'] {
+  accent-color: #f0b429;
+}
+
+/* ---------- Cadastro de time: mensagem de sucesso ---------- */
+:root[data-theme='dark'] .check-circle {
+  background: rgba(31, 157, 85, 0.18);
+}
+
+/* ---------- Perfil: mensagens e e-mail da conta ---------- */
+:root[data-theme='dark'] .mensagem-erro {
+  color: #ff8a80;
+}

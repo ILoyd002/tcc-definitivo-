@@ -297,16 +297,11 @@ const IconUser = svgIcon([
 
 .app-shell {
   min-height: 100vh;
-
   display: flex;
-
-  background: #f5f6fa;
-
-  font-family:
-    'Segoe UI',
-    system-ui,
-    -apple-system,
-    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 
@@ -316,103 +311,58 @@ const IconUser = svgIcon([
 
 .content {
   flex: 1;
-
   padding: 32px;
-
   overflow-y: auto;
-
   box-sizing: border-box;
 }
 
 
 /* =========================
-   HERO
+   HERO (já é escuro nos dois temas)
 ========================= */
 
 .hero {
   position: relative;
-
   overflow: hidden;
-
-  background: linear-gradient(
-    135deg,
-    #0b1f4d 0%,
-    #163b7c 60%,
-    #1e4fa3 100%
-  );
-
+  background: linear-gradient(135deg, #0b1f4d 0%, #163b7c 60%, #1e4fa3 100%);
   border-radius: 20px;
-
   padding: 40px 44px;
-
   color: #fff;
-
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
   gap: 24px;
 }
 
-
-/* TEXTO DO HERO */
-
 .hero-text {
   max-width: 620px;
-
   position: relative;
-
   z-index: 1;
 }
 
-
-/* TAG */
-
 .hero-tag {
   display: inline-block;
-
   background: #f0b429;
-
   color: #0b1f4d;
-
   font-size: 12px;
-
   font-weight: 800;
-
   letter-spacing: 0.04em;
-
   padding: 6px 12px;
-
   border-radius: 999px;
-
   margin-bottom: 16px;
 }
 
-
-/* TÍTULO */
-
 .hero h1 {
   font-size: 34px;
-
   font-weight: 800;
-
   margin: 0 0 14px;
-
   line-height: 1.15;
 }
 
-
-/* DESCRIÇÃO */
-
 .hero p {
   color: #d6ddef;
-
   font-size: 15px;
-
   line-height: 1.5;
-
   margin: 0 0 24px;
 }
 
@@ -423,51 +373,34 @@ const IconUser = svgIcon([
 
 .hero-actions {
   display: flex;
-
   gap: 12px;
 }
-
 
 .btn-hero-principal,
 .btn-hero-secundario {
   padding: 12px 22px;
-
   border-radius: 10px;
-
   font-size: 14.5px;
-
   font-weight: 700;
-
   text-decoration: none;
-
   cursor: pointer;
-
   border: none;
-
-  transition:
-    transform 0.15s,
-    opacity 0.15s;
+  transition: transform 0.15s, opacity 0.15s;
 }
-
 
 .btn-hero-principal {
   background: #f0b429;
-
   color: #0b1f4d;
 }
 
-
 .btn-hero-secundario {
   background: rgba(255, 255, 255, 0.12);
-
   color: #fff;
 }
-
 
 .btn-hero-principal:hover,
 .btn-hero-secundario:hover {
   transform: translateY(-1px);
-
   opacity: 0.9;
 }
 
@@ -478,7 +411,6 @@ const IconUser = svgIcon([
 
 .hero-globe {
   opacity: 0.5;
-
   flex-shrink: 0;
 }
 
@@ -489,42 +421,26 @@ const IconUser = svgIcon([
 
 .stats {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 20px;
-
   margin-top: 24px;
 }
 
-
 .stat-card {
   display: block;
-
-  background: #fff;
-
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
-
   padding: 22px 24px;
-
   color: inherit;
-
   text-decoration: none;
-
-  box-shadow:
-    0 4px 16px rgba(20, 30, 60, 0.06);
-
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(20, 30, 60, 0.06);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.25s ease, border-color 0.25s ease;
 }
-
 
 .stat-card:hover {
   transform: translateY(-2px);
-
-  box-shadow:
-    0 8px 22px rgba(20, 30, 60, 0.1);
+  box-shadow: 0 8px 22px rgba(20, 30, 60, 0.1);
 }
 
 
@@ -534,64 +450,63 @@ const IconUser = svgIcon([
 
 .stat-icon {
   width: 38px;
-
   height: 38px;
-
   border-radius: 10px;
-
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
   margin-bottom: 14px;
 }
 
-
 .stat-icon-blue {
   background: #e6ecfb;
-
   color: #2f4bb0;
 }
 
-
 .stat-icon-yellow {
   background: #fdf0d5;
-
   color: #c98a12;
 }
 
-
 .stat-icon-green {
   background: #e1f6ea;
-
   color: #1f9d55;
+}
+
+/* Versões do modo escuro (fundos translúcidos, cores mais claras) */
+:global([data-theme='dark']) .stat-icon-blue {
+  background: rgba(79, 110, 230, 0.18);
+  color: #8fa6ff;
+}
+
+:global([data-theme='dark']) .stat-icon-yellow {
+  background: rgba(240, 180, 41, 0.16);
+  color: #f0b429;
+}
+
+:global([data-theme='dark']) .stat-icon-green {
+  background: rgba(31, 157, 85, 0.18);
+  color: #4cd68a;
+}
+
+:global([data-theme='dark']) .stat-card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
 
 /* =========================
-   VALORES
+   VALORES E LABEL
 ========================= */
 
 .stat-value {
   font-size: 26px;
-
   font-weight: 800;
-
-  color: #0b1f4d;
+  color: var(--text);
 }
-
-
-/* =========================
-   LABEL
-========================= */
 
 .stat-label {
   font-size: 13.5px;
-
-  color: #6b7280;
-
+  color: var(--muted);
   margin-top: 2px;
 }
 
@@ -601,7 +516,6 @@ const IconUser = svgIcon([
 ========================= */
 
 @media (max-width: 900px) {
-
   .app-shell {
     flex-direction: column;
   }
@@ -612,7 +526,6 @@ const IconUser = svgIcon([
 
   .hero {
     flex-direction: column;
-
     align-items: flex-start;
   }
 
@@ -623,12 +536,9 @@ const IconUser = svgIcon([
   .stats {
     grid-template-columns: 1fr;
   }
-
 }
 
-
 @media (max-width: 600px) {
-
   .content {
     padding: 16px;
   }
@@ -648,12 +558,9 @@ const IconUser = svgIcon([
   .btn-hero-principal,
   .btn-hero-secundario {
     width: 100%;
-
     text-align: center;
-
     box-sizing: border-box;
   }
-
 }
 
 </style>
