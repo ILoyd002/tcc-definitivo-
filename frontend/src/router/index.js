@@ -5,6 +5,7 @@ import Cadastro from '../views/Cadastrar.vue';
 import CadastroTimes from '../views/CadastroTimes.vue';
 import Inicio from '../views/Inicio.vue';
 import ListaTimes from '../views/ListaTimes.vue';
+import Jogadores from '../views/Jogadores.vue';
 import Campeonatos from '../views/Campeonatos.vue';
 import CadastroCampeonato from '../views/CadastroCampeonato.vue';
 import Agendas from '../views/Agendas.vue';
@@ -50,6 +51,12 @@ const routes = [
     path: '/times/cadastro',
     name: 'cadastro-times',
     component: CadastroTimes,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/jogadores',
+    name: 'jogadores',
+    component: Jogadores,
     meta: { requiresAuth: true },
   },
   {

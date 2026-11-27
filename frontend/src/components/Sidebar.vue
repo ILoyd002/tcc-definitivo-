@@ -6,8 +6,9 @@ import { useTheme } from '../composables/useTheme'
 
 const router = useRouter()
 
-// Recolhe na hora (0 ms) e expande só ao passar o mouse; use ex.: 3000 para esperar 3s
-const { visible, onEnter, onLeave } = useIdleSidebar(0)
+// Tempo (em milissegundos) que o menu espera antes de recolher.
+// Espera após tirar o cursor da barra: 0 = na hora | 150 = quase na hora | 1000 = 1 segundo
+const { visible, onEnter, onLeave } = useIdleSidebar(150)
 
 // Modo escuro (sol <-> lua)
 const { theme, toggleTheme } = useTheme()
@@ -74,6 +75,7 @@ function svgIcon(paths, size = 22) {
 
 const IconHome = svgIcon(['M3 9l9-7 9 7', 'M9 22V12h6v10', 'M21 9v11a1 1 0 0 1-1 1h-4', 'M4 9v11a1 1 0 0 0 1 1h4'])
 const IconTimes = svgIcon(['M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M23 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'])
+const IconJogadores = svgIcon(['M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z', 'M20 21a8 8 0 0 0-16 0'])
 const IconTrophy = svgIcon(['M8 21h8', 'M12 17v4', 'M7 4h10v5a5 5 0 0 1-10 0V4z', 'M17 5h3a2 2 0 0 1-2 4', 'M7 5H4a2 2 0 0 0 2 4'])
 const IconCalendar = svgIcon(['M8 2v4', 'M16 2v4', 'M3 10h18', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'])
 const IconChecklist = svgIcon(['M9 11l3 3L22 4', 'M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'])
@@ -118,6 +120,11 @@ const IconMoon = svgIcon(['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'], 18
         <router-link to="/times" class="nav-item" active-class="nav-item-active">
           <component :is="IconTimes" />
           <span>Times</span>
+        </router-link>
+
+        <router-link to="/jogadores" class="nav-item" active-class="nav-item-active">
+          <component :is="IconJogadores" />
+          <span>Jogadores</span>
         </router-link>
 
         <router-link to="/campeonatos" class="nav-item" active-class="nav-item-active">
@@ -222,6 +229,8 @@ const IconMoon = svgIcon(['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'], 18
 </template>
 
 <style scoped>
+/* A barra empurra a página (fica junto da tela). Ao abrir/recolher, a largura
+   anima com uma curva suave e o conteúdo desliza e some/aparece junto. */
 .sidebar {
   width: 250px;
   flex-shrink: 0;
@@ -232,18 +241,22 @@ const IconMoon = svgIcon(['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'], 18
   background: #0b1440;
   color: #cfd6f7;
   overflow: hidden;
-  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sidebar-inner {
-  width: 250px; /* largura fixa: o texto não reflui ao encolher */
+  width: 250px; /* largura fixa: o texto não reflui ao animar */
   height: 100%;
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
   box-sizing: border-box;
   opacity: 1;
-  transition: opacity 0.25s ease 0.1s;
+  transform: translateX(0);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
 }
 
 /* Recolhida: sobra uma faixa fina que serve de área de hover */
@@ -254,7 +267,11 @@ const IconMoon = svgIcon(['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'], 18
 .sidebar-hidden .sidebar-inner {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+  transform: translateX(-24px);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    visibility 0s linear 0.35s;
 }
 
 .logo {

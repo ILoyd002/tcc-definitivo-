@@ -31,6 +31,8 @@ model Time {
   telefone  String?
   criado_em DateTime @default(now())
 
+  jogadores Jogador[]
+
   @@map("times")
 }
 
@@ -47,6 +49,9 @@ model Jogador {
   status          String   @default("Ativo")
   criado_em       DateTime @default(now())
 
+  time_id         Int?
+  time_rel        Time?    @relation(fields: [time_id], references: [id], onDelete: SetNull)
+
   @@map("jogadores")
 }
 
@@ -59,13 +64,14 @@ model Campeonato {
   max_equipes Int
   status      String   @default("planejado")
   regulamento String?
-  publico     Boolean  @default(true)
+  publico     Boolean  @default(false)
   criador_id  Int?
   criado_em   DateTime @default(now())
 
   criador  Usuario?  @relation(fields: [criador_id], references: [id], onDelete: SetNull)
   partidas Partida[]
 
+  @@index([criador_id])
   @@map("campeonatos")
 }
 
