@@ -11,6 +11,7 @@ import CadastroCampeonato from '../views/CadastroCampeonato.vue';
 import Agendas from '../views/Agendas.vue';
 import Checklist from '../views/Checklist.vue';
 import Perfil from '../views/Perfil.vue';
+import EsqueciSenha from '../views/EsqueciSenha.vue'
 
 // Mesma chave usada no login (localStorage.setItem)
 const TOKEN_KEY = 'voleitcc_token';
@@ -19,6 +20,12 @@ const routes = [
   // =========================
   // ROTAS PÚBLICAS
   // =========================
+  {
+     path: '/esqueci-senha',
+     name: 'EsqueciSenha',
+      component: EsqueciSenha 
+    },
+  
   {
     path: '/',
     name: 'login',
@@ -68,6 +75,13 @@ const routes = [
   {
     path: '/campeonatos/cadastro',
     name: 'cadastro-campeonato',
+    component: CadastroCampeonato,
+    meta: { requiresAuth: true },
+  },
+  {
+    // Mesma tela do cadastro, em modo edição (usa o :id da rota)
+    path: '/campeonatos/:id/editar',
+    name: 'editar-campeonato',
     component: CadastroCampeonato,
     meta: { requiresAuth: true },
   },

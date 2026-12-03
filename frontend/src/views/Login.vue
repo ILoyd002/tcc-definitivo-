@@ -41,6 +41,14 @@
         <button type="submit" :disabled="carregando">
           {{ carregando ? 'Entrando...' : 'Entrar' }}
         </button>
+
+        <button
+          type="button"
+          class="btn-esqueci"
+          @click="router.push('/esqueci-senha')"
+        >
+          Esqueci minha senha
+        </button>
       </form>
 
       <div class="cadastro-area">
@@ -245,6 +253,24 @@ button:hover:not(:disabled) {
 button:disabled {
   opacity: 0.7;
   cursor: default;
+}
+
+.btn-esqueci {
+  margin-top: 12px;
+
+  padding: 0;
+
+  background: transparent;
+  color: #0f2a63;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-esqueci:hover {
+  background: transparent;
+  color: #f0b429;
+  text-decoration: underline;
 }
 
 .cadastro-area {

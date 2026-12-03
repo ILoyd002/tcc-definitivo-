@@ -1,29 +1,16 @@
 <template>
   <div class="app-shell">
-
     <main class="content">
-
       <div class="fundo">
-
         <div class="card">
 
           <!-- SETA VOLTAR -->
-          <button
-            class="btn-voltar"
-            type="button"
-            title="Voltar"
-            @click="voltar"
-          >
-            <Icon
-              icon="carbon:chevron-left"
-              width="24"
-              height="24"
-            />
+          <button class="btn-voltar" type="button" title="Voltar" @click="voltar">
+            <Icon icon="carbon:chevron-left" width="24" height="24" />
           </button>
 
           <!-- ÍCONE -->
           <div class="icone">
-
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
               <path d="M8 4h8v4a4 4 0 01-8 0V4z" stroke="#f0a800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M8 4H4v2a4 4 0 004 4" stroke="#f0a800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
@@ -32,27 +19,20 @@
               <path d="M9 20h6" stroke="#f0a800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M10 16h4v4h-4z" stroke="#f0a800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-
           </div>
 
-          <h1>Cadastro de Campeonato</h1>
+          <h1>{{ editando ? 'Editar Campeonato' : 'Cadastro de Campeonato' }}</h1>
 
           <p class="subtitulo">
-            Preencha os dados da competição
+            {{ editando ? 'Altere os dados da competição' : 'Preencha os dados da competição' }}
           </p>
-
 
           <!-- FORMULÁRIO -->
           <form @submit.prevent="salvar">
 
-
             <!-- NOME -->
             <div class="campo">
-
-              <label for="nome">
-                Nome do campeonato
-              </label>
-
+              <label for="nome">Nome do campeonato</label>
               <input
                 id="nome"
                 v-model="form.nome"
@@ -60,88 +40,35 @@
                 placeholder="Ex: Copa Escolar de Vôlei 2026"
                 required
               />
-
             </div>
-
 
             <!-- DATAS -->
             <div class="linha">
-
               <div class="campo">
-
-                <label for="inicio">
-                  Data de início
-                </label>
-
-                <input
-                  id="inicio"
-                  v-model="form.data_inicio"
-                  type="date"
-                  required
-                />
-
+                <label for="inicio">Data de início</label>
+                <input id="inicio" v-model="form.data_inicio" type="date" required />
               </div>
 
-
               <div class="campo">
-
-                <label for="fim">
-                  Data de término
-                </label>
-
-                <input
-                  id="fim"
-                  v-model="form.data_fim"
-                  type="date"
-                  required
-                />
-
+                <label for="fim">Data de término</label>
+                <input id="fim" v-model="form.data_fim" type="date" required />
               </div>
-
             </div>
-
 
             <!-- FORMATO -->
             <div class="campo">
-
-              <label for="formato">
-                Formato de disputa
-              </label>
-
-              <select
-                id="formato"
-                v-model="form.formato"
-                required
-              >
-
-                <option disabled value="">
-                  Selecione
-                </option>
-
-                <option value="GRUPOS">
-                  Fase de grupos
-                </option>
-
-                <option value="MATA_MATA">
-                  Eliminatória (mata-mata)
-                </option>
-
-                <option value="MISTO">
-                  Misto (grupos + mata-mata)
-                </option>
-
+              <label for="formato">Formato de disputa</label>
+              <select id="formato" v-model="form.formato" required>
+                <option disabled value="">Selecione</option>
+                <option value="GRUPOS">Fase de grupos</option>
+                <option value="MATA_MATA">Eliminatória (mata-mata)</option>
+                <option value="MISTO">Misto (grupos + mata-mata)</option>
               </select>
-
             </div>
-
 
             <!-- MÁXIMO DE EQUIPES -->
             <div class="campo">
-
-              <label for="max_equipes">
-                Número máximo de equipes
-              </label>
-
+              <label for="max_equipes">Número máximo de equipes</label>
               <input
                 id="max_equipes"
                 v-model.number="form.max_equipes"
@@ -150,128 +77,66 @@
                 placeholder="Ex: 8"
                 required
               />
-
             </div>
-
 
             <!-- STATUS -->
             <div class="campo">
-
-              <label for="status">
-                Status
-              </label>
-
-              <select
-                id="status"
-                v-model="form.status"
-              >
-
-                <option value="planejado">
-                  Planejado
-                </option>
-
-                <option value="em andamento">
-                  Em andamento
-                </option>
-
-                <option value="finalizado">
-                  Finalizado
-                </option>
-
-                <option value="cancelado">
-                  Cancelado
-                </option>
-
+              <label for="status">Status</label>
+              <select id="status" v-model="form.status">
+                <option value="planejado">Planejado</option>
+                <option value="em andamento">Em andamento</option>
+                <option value="finalizado">Finalizado</option>
+                <option value="cancelado">Cancelado</option>
               </select>
-
             </div>
-
 
             <!-- VISIBILIDADE -->
             <div class="campo">
-
-              <label for="publico">
-                Visibilidade do campeonato
-              </label>
-
-              <select
-                id="publico"
-                v-model="form.publico"
-                required
-              >
-
-                <option :value="true">
-                  Público
-                </option>
-
-                <option :value="false">
-                  Privado
-                </option>
-
+              <label for="publico">Visibilidade do campeonato</label>
+              <select id="publico" v-model="form.publico" required>
+                <option :value="true">Público</option>
+                <option :value="false">Privado</option>
               </select>
 
               <small class="ajuda">
-
                 <span v-if="form.publico">
                   Este campeonato ficará visível para todos os usuários.
                 </span>
-
                 <span v-else>
                   Este campeonato ficará privado: só você poderá vê-lo.
                 </span>
-
               </small>
-
             </div>
-
 
             <!-- REGULAMENTO -->
             <div class="campo">
-
-              <label for="regulamento">
-                Regulamento (opcional)
-              </label>
-
+              <label for="regulamento">Regulamento (opcional)</label>
               <textarea
                 id="regulamento"
                 v-model="form.regulamento"
                 rows="3"
                 placeholder="Regras da competição..."
               ></textarea>
-
             </div>
 
-
             <!-- ERRO -->
-            <p
-              v-if="erro"
-              class="msg-erro"
-            >
-              {{ erro }}
-            </p>
-
+            <p v-if="erro" class="msg-erro">{{ erro }}</p>
 
             <!-- AÇÕES -->
             <div class="acoes">
-
               <button
                 type="submit"
                 class="btn-primario"
-                :disabled="salvando"
+                :disabled="salvando || carregando"
               >
-                {{ salvando ? 'Salvando...' : 'Salvar campeonato' }}
+                {{ botaoTexto }}
               </button>
-
             </div>
 
           </form>
-
         </div>
-
       </div>
-
     </main>
-
   </div>
 </template>
 
@@ -292,21 +157,13 @@ export default {
   },
 
   data() {
-
     return {
-
       form: {
-
         nome: '',
-
         data_inicio: '',
-
         data_fim: '',
-
         formato: '',
-
         max_equipes: null,
-
         status: 'planejado',
 
         // true = público
@@ -314,17 +171,38 @@ export default {
         publico: true,
 
         regulamento: ''
-
       },
 
       salvando: false,
-
+      carregando: false,
       erro: null
+    }
+  },
 
+  computed: {
+
+    // Se a rota tiver :id (ex.: /campeonatos/5/editar), a tela vira edição
+    idEdicao() {
+      return this.$route.params.id || null
+    },
+
+    editando() {
+      return this.idEdicao !== null
+    },
+
+    botaoTexto() {
+      if (this.carregando) return 'Carregando...'
+      if (this.salvando) return 'Salvando...'
+      return this.editando ? 'Salvar alterações' : 'Salvar campeonato'
     }
 
   },
 
+  async created() {
+    if (this.editando) {
+      await this.carregar()
+    }
+  },
 
   methods: {
 
@@ -333,20 +211,70 @@ export default {
     ========================= */
 
     voltar() {
-
       window.history.back()
+    },
+
+
+    /* =========================
+       CARREGAR (modo edição)
+    ========================= */
+
+    async carregar() {
+
+      this.carregando = true
+      this.erro = null
+
+      try {
+
+        const token = localStorage.getItem('voleitcc_token')
+
+        const resposta = await fetch(
+          `${API_URL}/campeonatos/${this.idEdicao}`,
+          {
+            headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+          }
+        )
+
+        if (!resposta.ok) {
+          throw new Error('Falha ao carregar campeonato')
+        }
+
+        const c = await resposta.json()
+
+        this.form = {
+          nome: c.nome || '',
+          // o input type="date" precisa de AAAA-MM-DD
+          data_inicio: String(c.data_inicio || '').slice(0, 10),
+          data_fim: String(c.data_fim || '').slice(0, 10),
+          formato: c.formato || '',
+          max_equipes: c.max_equipes,
+          status: c.status || 'planejado',
+          publico: c.publico !== false,
+          regulamento: c.regulamento || ''
+        }
+
+      } catch (e) {
+
+        this.erro = 'Não foi possível carregar o campeonato.'
+        console.error('Erro ao carregar:', e)
+
+      } finally {
+
+        this.carregando = false
+
+      }
 
     },
 
 
     /* =========================
        SALVAR CAMPEONATO
+       (cria ou edita)
     ========================= */
 
     async salvar() {
 
       this.salvando = true
-
       this.erro = null
 
       try {
@@ -356,63 +284,43 @@ export default {
         const token = localStorage.getItem('voleitcc_token')
 
         if (!token) {
-
-          this.erro =
-            'Você precisa estar logado para criar um campeonato.'
-
+          this.erro = 'Você precisa estar logado para salvar um campeonato.'
           return
-
         }
 
-        const resposta = await fetch(
-          `${API_URL}/campeonatos`,
-          {
-            method: 'POST',
+        const url = this.editando
+          ? `${API_URL}/campeonatos/${this.idEdicao}`
+          : `${API_URL}/campeonatos`
 
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            },
+        const resposta = await fetch(url, {
+          method: this.editando ? 'PUT' : 'POST',
 
-            body: JSON.stringify(this.form)
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
 
-          }
-        )
-
+          body: JSON.stringify(this.form)
+        })
 
         if (!resposta.ok) {
 
-          const mensagem =
-            await resposta.text()
+          const mensagem = await resposta.text()
 
-          console.error(
-            'Erro do servidor:',
-            mensagem
-          )
+          console.error('Erro do servidor:', mensagem)
 
-          throw new Error(
-            'Falha ao salvar campeonato'
-          )
+          throw new Error('Falha ao salvar campeonato')
 
         }
 
-
-        // Depois de salvar,
-        // volta para a lista.
-        this.$router.push(
-          '/campeonatos'
-        )
-
+        // Depois de salvar, volta para a lista.
+        this.$router.push('/campeonatos')
 
       } catch (e) {
 
-        this.erro =
-          'Não foi possível salvar o campeonato. Tente novamente.'
+        this.erro = 'Não foi possível salvar o campeonato. Tente novamente.'
 
-        console.error(
-          'Erro ao salvar:',
-          e
-        )
+        console.error('Erro ao salvar:', e)
 
       } finally {
 

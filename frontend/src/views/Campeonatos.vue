@@ -128,7 +128,16 @@
 
                 <div class="actions-cell">
 
-                  <!-- só aparece nos campeonatos criados por você -->
+                  <!-- só aparecem nos campeonatos criados por você -->
+                  <button
+                    v-if="c.eh_meu"
+                    class="btn-editar"
+                    type="button"
+                    @click="editarCampeonato(c.id)"
+                  >
+                    Editar
+                  </button>
+
                   <button
                     v-if="c.eh_meu"
                     class="btn-excluir"
@@ -319,6 +328,19 @@ export default {
         this.carregando = false
 
       }
+
+    },
+
+
+    // ==========================================
+    // EDITAR CAMPEONATO
+    // ==========================================
+
+    editarCampeonato(id) {
+
+      this.$router.push(
+        `/campeonatos/${id}/editar`
+      )
 
     },
 
@@ -669,6 +691,22 @@ tbody tr:last-child td {
 .actions-cell {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-editar {
+  background: #e8ecfb;
+  color: #101c46;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-editar:hover {
+  background: #d9e0f7;
 }
 
 .btn-excluir {
